@@ -1,0 +1,12 @@
+# Dependencies & lockfiles
+node_modules/
+.pnpm-store/
+pnpm-lock.yaml
+package.json
+
+# Next.js build output & generated files
+.next/
+out/
+next-env.d.ts
+tsconfig.tsbuildinfo
+coverage/

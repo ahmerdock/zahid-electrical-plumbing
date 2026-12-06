@@ -1,0 +1,590 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy: #0b1633;
+  --color-muted: #4b5675;
+  --color-orange: #ff6a13;
+  --color-mist: #f2f4f9;
+  --font-sans: var(--font-plex), system-ui, sans-serif;
+  --font-display:
+    var(--font-archivo), var(--font-alexandria), system-ui, sans-serif;
+}
+
+/*
+ * Archivo's generated fallback font has Arabic glyphs and would win over Alexandria,
+ * so Arabic pages drop Archivo from the display stack. Unlayered to beat next/font.
+ */
+html[dir="rtl"] {
+  --font-archivo: var(--font-alexandria);
+}
+
+/* Horizontal direction for slide-ins; flipped on Arabic pages. */
+[dir="rtl"] {
+  --dir: -1;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    background: #fff;
+    color: var(--color-navy);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-orange);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Sideways slide-ins must not create a horizontal scrollbar. "clip" keeps sticky working. */
+  main {
+    overflow-x: clip;
+  }
+
+  /* Mobile menu: a panel over the page, so opening it moves nothing. */
+  html:has(.drawer[open]) {
+    overflow: hidden;
+  }
+  .drawer {
+    position: fixed;
+    inset-block: 0;
+    inset-inline: auto 0;
+    margin: 0;
+    width: min(20rem, 85vw);
+    height: 100dvh;
+    max-height: none;
+    border: 0;
+    padding: 0;
+    background: var(--color-navy);
+    color: #fff;
+    translate: calc(var(--dir, 1) * 100%) 0;
+    transition:
+      translate 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      overlay 300ms allow-discrete,
+      display 300ms allow-discrete;
+  }
+  .drawer[open] {
+    display: flex;
+    flex-direction: column;
+    translate: 0 0;
+  }
+  @starting-style {
+    .drawer[open] {
+      translate: calc(var(--dir, 1) * 100%) 0;
+    }
+  }
+  .drawer::backdrop {
+    background: rgb(11 22 51 / 0.55);
+  }
+  .drawer-link {
+    display: block;
+    border-bottom: 1px solid rgb(255 255 255 / 0.15);
+    padding: 0.9rem 0.25rem;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .shell {
+    width: 100%;
+    max-width: 82rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  .section {
+    padding-block: clamp(4rem, 9vw, 7.5rem);
+  }
+  .h1,
+  .h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 112%;
+    text-wrap: balance;
+  }
+  .h1 {
+    font-size: clamp(2.4rem, 5vw, 4.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+  }
+  .h2 {
+    font-size: clamp(1.8rem, 3.6vw, 2.9rem);
+    line-height: 1.15;
+  }
+  [dir="rtl"] :is(.h1, .h2) {
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    padding-inline: 1.75rem;
+    font-weight: 600;
+    transition: background-color 150ms;
+  }
+  /* Navy on orange keeps the contrast readable; white on this orange would not. */
+  .btn-primary {
+    background: var(--color-orange);
+    color: var(--color-navy);
+  }
+  .btn-primary:hover {
+    background: #ff8a45;
+  }
+  .btn-dark {
+    min-height: 2.75rem;
+    background: var(--color-navy);
+    color: #fff;
+  }
+  .btn-ghost {
+    border: 2px solid currentColor;
+  }
+
+  .nav-link {
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    font-weight: 500;
+  }
+  .nav-link:hover {
+    background: var(--color-mist);
+  }
+  .skip-link {
+    position: absolute;
+    inset-inline-start: -999rem;
+  }
+  .skip-link:focus {
+    inset-inline-start: 0.5rem;
+    top: 0.5rem;
+    z-index: 30;
+    background: #fff;
+    padding: 0.5rem 1rem;
+  }
+
+  /* Hero: one inset navy block, copy beside a full-height photo. */
+  .hero {
+    display: grid;
+    overflow: hidden;
+    border-radius: 1.75rem;
+    background: radial-gradient(
+      120% 90% at 0% 100%,
+      #23408f 0%,
+      var(--color-navy) 60%
+    );
+    color: #fff;
+  }
+  .hero-copy {
+    align-self: center;
+    padding: clamp(1.75rem, 5vw, 4rem);
+  }
+  .hero-photo {
+    overflow: hidden;
+    position: relative;
+    min-height: 22rem;
+  }
+  @media (min-width: 64rem) {
+    .hero {
+      grid-template-columns: 1.05fr 1fr;
+      min-height: min(40rem, calc(100dvh - 7rem));
+    }
+  }
+  .badge {
+    position: absolute;
+    bottom: 0;
+    inset-inline-start: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-start-end-radius: 1.5rem;
+    background: var(--color-orange);
+    color: var(--color-navy);
+    padding: 1rem 1.5rem;
+    line-height: 1.2;
+  }
+  .badge strong {
+    font-family: var(--font-display);
+    font-size: 2.75rem;
+    font-weight: 800;
+  }
+  .badge span {
+    max-width: 8rem;
+    font-weight: 600;
+  }
+
+  .ticker {
+    display: flex;
+    overflow: hidden;
+    margin-top: 0.75rem;
+    background: var(--color-orange);
+    color: var(--color-navy);
+  }
+  .ticker ul {
+    display: flex;
+    flex: none;
+    min-width: 100%;
+    justify-content: space-around;
+    animation: ticker 32s linear infinite;
+  }
+  .ticker li {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 0.9rem 1rem;
+    padding-inline-start: 1rem;
+    white-space: nowrap;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+  .ticker li::after {
+    content: "";
+    width: 0.6rem;
+    height: 1.1rem;
+    background: var(--color-navy);
+    clip-path: polygon(60% 0, 0 60%, 45% 60%, 30% 100%, 100% 38%, 55% 38%);
+  }
+  .ticker:hover ul {
+    animation-play-state: paused;
+  }
+  [dir="rtl"] .ticker ul {
+    animation-direction: reverse;
+    animation-name: ticker-rtl;
+  }
+
+  .collage {
+    position: relative;
+    padding-bottom: 5rem;
+  }
+  /* Narrower than the column and taller than the original, which trims the hallway on the left.
+     Physical left/right throughout: the photo itself is not mirrored on Arabic pages. */
+  .collage-main {
+    position: relative;
+    overflow: hidden;
+    width: 86%;
+    margin-right: auto;
+    margin-left: 0;
+    aspect-ratio: 6 / 5;
+    border-radius: 1.5rem;
+  }
+  /* Hangs off the lower right, below the board and clear of his hands. */
+  .collage-side {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+    width: 27%;
+    aspect-ratio: 3 / 4;
+    border: 0.4rem solid #fff;
+    border-radius: 1.25rem;
+  }
+  .check {
+    position: relative;
+    padding-inline-start: 2.75rem;
+  }
+  .check::before {
+    content: "✓";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.1rem;
+    display: grid;
+    width: 1.75rem;
+    height: 1.75rem;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-orange);
+    font-weight: 700;
+  }
+
+  .slab {
+    border-radius: 1.75rem;
+    background: var(--color-navy);
+    color: #fff;
+    padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1rem, 3vw, 2rem);
+  }
+  .tile {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    border-radius: 1.25rem;
+  }
+  .tile img {
+    transition: scale 400ms;
+  }
+  .tile:hover img {
+    scale: 1.07;
+  }
+  /* The label sits in a folder-style tab cut out of the photo. */
+  .tab {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    display: grid;
+    gap: 0.25rem;
+    background: #fff;
+    color: var(--color-navy);
+    padding: 1.5rem 1.1rem 1.1rem;
+    line-height: 1.4;
+    clip-path: polygon(0 0, 62% 0, 72% 1rem, 100% 1rem, 100% 100%, 0 100%);
+    transition: background-color 150ms;
+  }
+  [dir="rtl"] .tab {
+    clip-path: polygon(100% 0, 38% 0, 28% 1rem, 0 1rem, 0 100%, 100% 100%);
+  }
+  .tab strong {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+  }
+  .tab small {
+    font-size: 0.875rem;
+  }
+  .tile:hover .tab,
+  .tile:focus-visible .tab {
+    background: var(--color-orange);
+  }
+
+  .contact-card {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    gap: 0.35rem;
+    border-radius: 1.25rem;
+    background: #fff;
+    color: var(--color-navy);
+    padding: 1.5rem;
+    transition: translate 200ms;
+  }
+  .contact-card:hover {
+    translate: 0 -4px;
+  }
+  .contact-icon {
+    display: grid;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 0.75rem;
+    place-items: center;
+    border-radius: 0.875rem;
+    background: var(--color-orange);
+  }
+
+  .steps {
+    display: grid;
+    gap: 1rem;
+    counter-reset: step;
+  }
+  @media (min-width: 40rem) {
+    .steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 64rem) {
+    .steps {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+  .steps > li {
+    counter-increment: step;
+    border-radius: 1.25rem;
+    background: var(--color-mist);
+    padding: 1.5rem 1.25rem;
+  }
+  .steps > li::before {
+    content: counter(step);
+    display: block;
+    margin-bottom: 2rem;
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--color-orange);
+  }
+
+  .banner {
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    min-height: 28rem;
+    align-items: center;
+    border-radius: 1.75rem;
+    padding: clamp(1rem, 4vw, 3.5rem);
+  }
+  .banner-box {
+    position: relative;
+    max-width: 30rem;
+    border-radius: 1.5rem;
+    background: #fff;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .safety {
+    border-radius: 1.25rem;
+    background: #fff0e8;
+    border: 2px solid var(--color-orange);
+    padding: 1.5rem;
+  }
+  .accordion {
+    border-bottom: 1px solid rgb(11 22 51 / 0.15);
+  }
+  .accordion button {
+    display: flex;
+    width: 100%;
+    cursor: pointer;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1rem;
+    text-align: start;
+    font-weight: 600;
+  }
+  /* A plus whose upright bar turns flat to make a minus. */
+  .accordion-icon {
+    position: relative;
+    flex: none;
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+  .accordion-icon::before,
+  .accordion-icon::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: calc(50% - 1px);
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-orange);
+    transition: rotate 350ms ease;
+  }
+  .accordion-icon::after {
+    rotate: 90deg;
+  }
+  [data-open="true"] .accordion-icon::before {
+    rotate: 180deg;
+  }
+  [data-open="true"] .accordion-icon::after {
+    rotate: 180deg;
+  }
+  .accordion-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      grid-template-rows 350ms ease,
+      opacity 350ms ease,
+      visibility 350ms;
+  }
+  .accordion-panel > div {
+    overflow: hidden;
+  }
+  [data-open="true"] .accordion-panel {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    opacity: 1;
+  }
+  .accordion-panel p {
+    padding-bottom: 1rem;
+    color: var(--color-muted);
+  }
+
+  /* The distribution board: each breaker is a symptom. */
+  .enclosure {
+    border-radius: 1.75rem;
+    background: var(--color-navy);
+    color: #fff;
+    padding: 1.5rem;
+  }
+  .circuit {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.625rem 0.875rem;
+    color: var(--color-navy);
+    text-align: start;
+    font-weight: 500;
+    line-height: 1.4;
+    cursor: pointer;
+  }
+  .circuit:hover {
+    background: var(--color-mist);
+  }
+  .circuit[aria-checked="true"] {
+    background: #fff0e8;
+  }
+  .circuit:focus-visible {
+    outline-offset: -3px;
+  }
+  .breaker {
+    display: block;
+    flex: none;
+    width: 1.75rem;
+    height: 2.75rem;
+    border-radius: 0.25rem;
+    background: var(--color-mist);
+    border: 1px solid #9aa3bb;
+    padding: 3px;
+  }
+  .breaker-lever {
+    display: block;
+    height: 55%;
+    border-radius: 2px;
+    background: var(--color-navy);
+    translate: 0 80%;
+    transition:
+      translate 120ms cubic-bezier(0.3, 1.6, 0.6, 1),
+      background-color 120ms;
+  }
+  [aria-checked="true"] .breaker-lever {
+    translate: 0 0;
+    background: var(--color-orange);
+  }
+}
+
+@keyframes ticker {
+  to {
+    translate: -100% 0;
+  }
+}
+@keyframes ticker-rtl {
+  from {
+    translate: 100% 0;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+/*
+ * Hero pieces start hidden so they don't flash before GSAP takes over.
+ * If the script never runs, the delayed animation shows them anyway.
+ */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-hero] {
+    visibility: hidden;
+    animation: unhide 0s 4s forwards;
+  }
+}
+@keyframes unhide {
+  to {
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker ul {
+    animation: none !important;
+  }
+  .accordion-panel,
+  .accordion-icon::before,
+  .accordion-icon::after,
+  .contact-card,
+  .drawer,
+  .tile img,
+  .breaker-lever {
+    transition: none !important;
+  }
+}

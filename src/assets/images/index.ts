@@ -1,0 +1,16 @@
+export { default as ApplianceImg } from "./appliance-img.jpg";
+export { default as BulbsImg } from "./bulbs-img.jpg";
+export { default as DbRepairImg } from "./db-repair-img.jpg";
+export { default as DistributionBoardImg } from "./distribution-board-img.jpg";
+export { default as FaultTestingImg } from "./fault-testing-img.jpg";
+export { default as HouseWiringImg } from "./house-wiring-img.jpg";
+export { default as LeakRepairImg } from "./leak-repair-img.jpg";
+export { default as LightingImg } from "./lighting-img.jpg";
+export { default as PipeWorkImg } from "./pipe-work-img.jpg";
+export { default as PowerLossImg } from "./power-loss-img.jpg";
+export { default as SocketImg } from "./socket-img.jpg";
+export { default as TapFittingImg } from "./tap-fitting-img.jpg";
+export { default as WallWiringImg } from "./wall-wiring-img.jpg";
+export { default as WaterHeaterImg } from "./water-heater-img.jpg";
+export { default as ZahidHeroImg } from "./zahid-hero-img.jpg";
+export { default as ZahidWorkingImg } from "./zahid-working-img.jpg";
