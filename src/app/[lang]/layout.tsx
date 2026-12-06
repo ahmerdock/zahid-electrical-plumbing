@@ -12,11 +12,41 @@ export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
 
+/** Production URL for absolute social-image links. Set NEXT_PUBLIC_SITE_URL to override. */
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
+  const title = `${BRAND[locale].name} | ${BRAND[locale].tagline}`;
+  const description = HERO_COPY[locale].lead;
+  const image = {
+    url: `/og/og-${locale}.png`,
+    width: 1200,
+    height: 630,
+    alt: BRAND[locale].name,
+  };
   return {
-    title: `${BRAND[locale].name} | ${BRAND[locale].tagline}`,
-    description: HERO_COPY[locale].lead,
+    metadataBase: new URL(siteUrl),
+    title,
+    description,
+    openGraph: {
+      type: "website",
+      siteName: BRAND[locale].name,
+      title,
+      description,
+      locale: locale === "ar" ? "ar_SA" : "en_US",
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image.url],
+    },
   };
 }
 
