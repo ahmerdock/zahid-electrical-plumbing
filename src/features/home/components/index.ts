@@ -6,3 +6,4 @@ export { default as HouseWiring } from "./house-wiring";
 export { default as Repair } from "./repair";
 export { default as ServiceTicker } from "./service-ticker";
 export { default as Services } from "./services";
+export { default as StructuredData } from "./structured-data";

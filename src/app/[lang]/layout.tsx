@@ -1,44 +1,50 @@
 import type { Metadata, Viewport } from "next";
 import { SmoothScroll } from "@/components";
-import { BRAND } from "@/constants";
+import { BRAND, SEO_COPY } from "@/constants";
 import { HERO_COPY } from "@/features/home/components/hero/hero.data";
 import { Footer, Header, WhatsappBar } from "@/layout";
 import { getLocale } from "@/lib/get-locale";
 import { alexandria, archivo, plex } from "@/lib/fonts";
 import { locales } from "@/lib/i18n";
+import { SITE_URL, languageAlternates } from "@/lib/site";
 import "../globals.css";
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
 
-/** Production URL for absolute social-image links. Set NEXT_PUBLIC_SITE_URL to override. */
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000");
+const OG_LOCALE = { en: "en_US", ar: "ar_SA" } as const;
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
-  const title = `${BRAND[locale].name} | ${BRAND[locale].tagline}`;
-  const description = HERO_COPY[locale].lead;
+  const { title, description } = SEO_COPY[locale];
   const image = {
     url: `/og/og-${locale}.png`,
     width: 1200,
     height: 630,
-    alt: BRAND[locale].name,
+    alt: `${BRAND[locale].name}: ${HERO_COPY[locale].title}`,
   };
   return {
-    metadataBase: new URL(siteUrl),
+    metadataBase: new URL(SITE_URL),
     title,
     description,
+    applicationName: BRAND[locale].name,
+    authors: [{ name: BRAND[locale].legalName }],
+    alternates: {
+      canonical: `/${locale}`,
+      languages: languageAlternates(),
+    },
+    robots: { index: true, follow: true },
     openGraph: {
       type: "website",
+      url: `/${locale}`,
       siteName: BRAND[locale].name,
       title,
       description,
-      locale: locale === "ar" ? "ar_SA" : "en_US",
+      locale: OG_LOCALE[locale],
+      alternateLocale: locales
+        .filter((other) => other !== locale)
+        .map((other) => OG_LOCALE[other]),
       images: [image],
     },
     twitter: {

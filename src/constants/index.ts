@@ -34,6 +34,32 @@ export const BRAND: Localized<{
   },
 };
 
+/** Search-result title and description, kept to the lengths search engines show. */
+export const SEO_COPY: Localized<{ title: string; description: string }> = {
+  en: {
+    title: "Electrician & Plumber in Riyadh | Zahid Electrical & Plumbing",
+    description:
+      "Zahid Iqbal brings 20+ years of house wiring, electrical repair and plumbing to homes and shops in Riyadh. Message on WhatsApp or call 055 856 1803.",
+  },
+  ar: {
+    title: "كهربائي وسباك في الرياض | زاهد للكهرباء والسباكة",
+    description:
+      "خبرة تزيد على 20 عاماً في تمديدات المنازل وإصلاح أعطال الكهرباء والسباكة للمنازل والمحلات في الرياض. راسلنا على واتساب أو اتصل على 055 856 1803.",
+  },
+};
+
+/** Postal address in structured form, for search engines and maps. */
+export const POSTAL_ADDRESS = {
+  shortAddress: "RURD3003",
+  streetAddress: "3003, Al Rimal",
+  addressLocality: "Riyadh",
+  addressRegion: "Riyadh Province",
+  postalCode: "13263",
+  addressCountry: "SA",
+  latitude: 24.84794,
+  longitude: 46.81229,
+} as const;
+
 /** Labels for the WhatsApp and call buttons used across the page. */
 export const CTA_COPY: Localized<{
   whatsapp: string;

@@ -8,6 +8,7 @@ import {
   Repair,
   Services,
   ServiceTicker,
+  StructuredData,
 } from "./components";
 
 export default async function Home() {
@@ -15,6 +16,7 @@ export default async function Home() {
 
   return (
     <>
+      <StructuredData locale={locale} />
       <Hero locale={locale} />
       <ServiceTicker locale={locale} />
       <About locale={locale} />
