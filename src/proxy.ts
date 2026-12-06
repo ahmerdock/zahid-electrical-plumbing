@@ -25,6 +25,7 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Skip Next internals and files with an extension.
-  matcher: ["/((?!_next|.*\\..*).*)"],
+  // Skip Next internals, files with an extension, and paths already under a language,
+  // so the language pages are served straight from the cache without running this.
+  matcher: ["/((?!_next|en(?:/|$)|ar(?:/|$)|.*\\..*).*)"],
 };

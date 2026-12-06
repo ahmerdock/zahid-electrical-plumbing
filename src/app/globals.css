@@ -559,18 +559,44 @@ html[dir="rtl"] {
   }
 }
 /*
- * Hero pieces start hidden so they don't flash before GSAP takes over.
- * If the script never runs, the delayed animation shows them anyway.
+ * Hero entrance in pure CSS: it starts with the first paint instead of waiting for
+ * JavaScript, so the headline never sits hidden while scripts download.
+ * Order: headline words, then the text and buttons, then the badge.
  */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   [data-hero] {
-    visibility: hidden;
-    animation: unhide 0s 4s forwards;
+    animation: 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  [data-hero="word"] {
+    animation-name: hero-word;
+    animation-delay: calc(var(--i, 0) * 80ms);
+  }
+  [data-hero="text"] {
+    animation-name: hero-text;
+    animation-delay: calc(500ms + var(--i, 0) * 120ms);
+  }
+  [data-hero="badge"] {
+    animation-name: hero-badge;
+    animation-delay: 900ms;
+    animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 }
-@keyframes unhide {
-  to {
-    visibility: visible;
+@keyframes hero-word {
+  from {
+    opacity: 0;
+    transform: translateY(90%) rotate(calc(4deg * var(--dir, 1)));
+  }
+}
+@keyframes hero-text {
+  from {
+    opacity: 0;
+    transform: translateX(calc(-60px * var(--dir, 1)));
+  }
+}
+@keyframes hero-badge {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
   }
 }
 

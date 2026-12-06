@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
     turbopackFileSystemCacheForDev: false,
   },
   cacheComponents: true,
+  images: {
+    // AVIF is about a third smaller than WebP for photos; browsers without it get WebP.
+    formats: ["image/avif", "image/webp"],
+  },
   partialPrefetching: true,
   reactCompiler: true,
   turbopack: {

@@ -5,6 +5,7 @@ import {
   PHONE_NUMBER,
   POSTAL_ADDRESS,
   SEO_COPY,
+  WHATSAPP_NUMBER,
 } from "@/constants";
 import type { ILocaleProps, Locale } from "@/interfaces";
 import { absoluteUrl } from "@/lib/site";
@@ -59,6 +60,17 @@ function buildGraph(locale: Locale) {
         },
         hasMap: MAP_URL,
         areaServed: riyadh,
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "customer service",
+          telephone: PHONE_NUMBER,
+          url: `https://wa.me/${WHATSAPP_NUMBER}`,
+          availableLanguage: ["Arabic", "English"],
+          areaServed: "SA",
+        },
+        knowsAbout: SERVICES_COPY[locale].groups.flatMap((group) =>
+          group.items.map((item) => item.name),
+        ),
         founder: { "@type": "Person", name: FOUNDER[locale] },
         hasOfferCatalog: {
           "@type": "OfferCatalog",
